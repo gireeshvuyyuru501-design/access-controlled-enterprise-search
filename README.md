@@ -1,29 +1,26 @@
 # Access-Controlled Enterprise Search
 
-Tenant-aware retrieval, per-document permissions, and immediate revocation.
+A local demonstration of tenant-aware document retrieval, per-document grants, and immediate access revocation.
 
-## Run and verify
+## Tech stack
 
-Use Python 3.10 or newer. From this folder run:
+- Python 3.10+
+- SQLite through Python's standard-library `sqlite3` module
+
+## Run
+
+From this project folder:
 
 ```powershell
 python demo.py
 ```
 
-The default run uses the Python standard library and synthetic data. It raises an error if a check fails.
+## Verified result
 
-## Verified demo output
+The demo confirmed that Alice and Bob retrieve only their permitted documents, and that Alice's results are empty after her grant is revoked. The run passed, as did `python -m compileall -q demo.py`.
 
-```text
-Alice: [('Credit policy',)] | Bob: [('Clinic policy',)]
-Alice after revocation: []
-PASS: tenant isolation, document grants, and revocation
-```
+Actual captured terminal output: [demo/demo-output.txt](demo/demo-output.txt).
 
 ## Scope
 
-The demo uses lexical SQL search and synthetic upstream identities. There is no login server or vector index.
-
-## Publish
-
-Follow [COPILOT_HANDOFF.md](COPILOT_HANDOFF.md).
+Uses synthetic users and documents with local SQLite queries. It has no login server, external identity provider, or vector index; it demonstrates authorization behavior, not a production search service.

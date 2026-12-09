@@ -1,0 +1,3 @@
+Alice: [('Credit policy',)] | Bob: [('Clinic policy',)]
+Alice after revocation: []
+PASS: tenant isolation, document grants, and revocation
